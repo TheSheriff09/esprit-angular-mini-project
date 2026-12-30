@@ -1,0 +1,13 @@
+.page {
+    max-width: 860px;
+    min-height: 70vh;
+    margin: 0 auto;
+    padding: 30px 20px;
+}
+
+footer {
+    padding: 18px;
+    text-align: center;
+    font-size: 14px;
+    background: var(--light);
+}

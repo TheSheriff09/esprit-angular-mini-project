@@ -1,0 +1,35 @@
+<form class="search-bar">
+    <label>
+        Category
+        <select name="category" [(ngModel)]="category">
+            <option value="All">All</option>
+            <option value="Workshop">Workshop</option>
+            <option value="Talk">Talk</option>
+            <option value="Sport">Sport</option>
+            <option value="Meetup">Meetup</option>
+        </select>
+    </label>
+    <label>
+        Search
+        <input type="text" name="search" placeholder="Event title" [(ngModel)]="searchText" />
+    </label>
+</form>
+
+<div class="favorites-box">
+    <strong>My favorites ({{ numberOfFavorites() }})</strong>
+    @for (favorite of favoriteList(); track favorite.id) {
+        <span>{{ favorite.title }}</span>
+    } @empty {
+        <em>Nothing selected yet</em>
+    }
+</div>
+
+@for (event of displayedEvents(); track event.id) {
+    <app-event-card
+        [eventItem]="event"
+        [favorite]="isInFavorites(event)"
+        (favoriteChanged)="changeFavorite($event)"
+    ></app-event-card>
+} @empty {
+    <p class="no-result">No events available</p>
+}

@@ -1,0 +1,40 @@
+@if (currentEvent(); as event) {
+    <h2>{{ event.title }}</h2>
+    <div class="columns">
+        <img [src]="event.imageUrl" [alt]="event.title" />
+        <div>
+            <p>{{ event.description }}</p>
+            <table>
+                <tbody>
+                    <tr>
+                        <th>When</th>
+                        <td>{{ event.date | date: "longDate" }}</td>
+                    </tr>
+                    <tr>
+                        <th>Where</th>
+                        <td>{{ event.place }}</td>
+                    </tr>
+                    <tr>
+                        <th>Type</th>
+                        <td>{{ event.category }}</td>
+                    </tr>
+                    <tr>
+                        <th>Price</th>
+                        <td>
+                            @if (event.price > 0) {
+                                {{ event.price | currency: "TND " }}
+                            } @else {
+                                FREE
+                            }
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+} @else {
+    <h2>This event does not exist</h2>
+    <p>Check the address or choose another event in the list.</p>
+}
+
+<button routerLink="/events">Return to the list</button>

@@ -1,0 +1,63 @@
+h2 {
+    margin-top: 0;
+    font-size: 28px;
+}
+
+.columns {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.columns > div {
+    flex: 1;
+}
+
+.columns p {
+    margin-top: 0;
+    line-height: 1.5;
+}
+
+img {
+    width: 300px;
+    height: 300px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 10px;
+    text-align: left;
+    border: 1px solid #d3ddd8;
+}
+
+th {
+    width: 90px;
+    background: var(--light);
+}
+
+button {
+    padding: 10px 22px;
+    font-family: inherit;
+    font-size: 15px;
+    color: #fff;
+    background: var(--dark);
+    border: 0;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+@media (max-width: 700px) {
+    .columns {
+        flex-direction: column;
+    }
+
+    img {
+        width: 100%;
+        height: auto;
+    }
+}

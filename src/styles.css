@@ -1,0 +1,18 @@
+:root {
+    --green: #2a7f62;
+    --dark: #2f3e46;
+    --light: #eef3f1;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Trebuchet MS", Verdana, sans-serif;
+    font-size: 16px;
+    color: var(--dark);
+    background: #fff;
+}

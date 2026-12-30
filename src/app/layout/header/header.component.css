@@ -1,0 +1,39 @@
+header {
+    padding-top: 26px;
+    text-align: center;
+    border-bottom: 2px solid var(--green);
+}
+
+h1 {
+    margin: 0;
+    font-size: 34px;
+    color: var(--green);
+}
+
+p {
+    margin: 4px 0 18px;
+}
+
+ul {
+    display: flex;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+a {
+    display: block;
+    padding: 10px 26px;
+    color: var(--dark);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+a.current {
+    color: #fff;
+    background: var(--green);
+}

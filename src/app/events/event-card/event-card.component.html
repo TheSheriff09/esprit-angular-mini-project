@@ -1,0 +1,27 @@
+<div class="event">
+    <img [src]="eventItem().imageUrl" [alt]="eventItem().title" />
+
+    <div class="text">
+        <h3>{{ eventItem().title }}</h3>
+        <p>{{ eventItem().date | date: "EEE d MMM y" }} | {{ eventItem().category }}</p>
+        <a [routerLink]="['/events', eventItem().id]">View details</a>
+    </div>
+
+    <div class="side">
+        @if (eventItem().price > 0) {
+            <span class="price">{{ eventItem().price | currency: "TND " }}</span>
+        } @else {
+            <span class="price free">FREE</span>
+        }
+
+        @if (favorite()) {
+            <button class="remove" (click)="favoriteChanged.emit(eventItem())">
+                &#9733; Remove from favorites
+            </button>
+        } @else {
+            <button class="add" (click)="favoriteChanged.emit(eventItem())">
+                &#9734; Add to favorites
+            </button>
+        }
+    </div>
+</div>

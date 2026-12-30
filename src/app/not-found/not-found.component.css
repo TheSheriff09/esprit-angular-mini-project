@@ -1,0 +1,13 @@
+.error {
+    margin-top: 60px;
+    text-align: center;
+}
+
+strong {
+    font-size: 70px;
+    color: var(--green);
+}
+
+a {
+    color: var(--dark);
+}
